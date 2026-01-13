@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyProfile</title>
+</head>
+
+<body>
+    
+    <table border="1" align="center">
+        <tr>
+            <td colspan="2" align="center"> <img src="{{Userdata.user_photo.url}}" alt="User Image"  height="50" width="59"></td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{Userdata.user_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{Userdata.user_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{Userdata.user_contact}}</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>{{Userdata.user_address}}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><a href="{% url 'User:editprofile' %}">Edit Profile</a>
+                <a href="{% url 'User:changepassword' %}">Change Password</a>
+            </td>
+
+        </tr>
+
+        </tr>
+    </table>
+
+</body>
+
+</html>

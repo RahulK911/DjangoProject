@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>Sl.NO</td>
+            <td>Name</td>
+            <td>Photo</td>
+            <td>Email</td>
+            <td>Contact</td>
+            <td>Address</td>
+            <td>District</td>
+            <td>Place</td>
+            <td>Actions</td>
+        </tr>
+        {% for i in userlist %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.user_name}}</td>
+            <td><img src="{{i.user_photo.url}}" height="50" width="50"></td>
+            <td>{{i.user_email}}</td>
+            <td>{{i.user_contact}}</td>
+            <td>{{i.user_address}}</td>
+            <td>{{i.user_place.district.district_name}}</td>
+            <td>{{i.user_place.place_name}}</td>
+            <td><a href="{% url 'Admin:Block' i.id %}">Block </a><a href="{% url 'Admin:Unblock' i.id %}"> Unblock</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    
+    {% if msg %}
+    <script>
+        alert("{{msg}}")
+        window.location = "{% url 'Admin:userlist' %}"
+    </script>
+    {% endif %}
+    
+</body>
+</html>
